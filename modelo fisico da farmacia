@@ -1,0 +1,190 @@
+/* Lógico_2: */
+
+CREATE TABLE Cliente (
+    ID INTEGER PRIMARY KEY,
+    Endereco VARCHAR,
+    email VARCHAR,
+    cpf INTEGER,
+    Nome VARCHAR,
+    Telefone VARCHAR
+);
+
+CREATE TABLE Funcionario (
+    ID INTEGER PRIMARY KEY,
+    nome VARCHAR,
+    cargo VARCHAR,
+    senha VARCHAR,
+    email VARCHAR,
+    login VARCHAR,
+    CPF VARCHAR,
+    Permissoes VARCHAR
+);
+
+CREATE TABLE Produto (
+    ID INTEGER PRIMARY KEY,
+    nome VARCHAR,
+    Principio_Ativo VARCHAR,
+    preco DECIMAL,
+    validade DATE,
+    qtd_estoque INTEGER
+);
+
+CREATE TABLE Pedido (
+    id INTEGER PRIMARY KEY,
+    status VARCHAR,
+    data DATE
+);
+
+CREATE TABLE Fornecedor (
+    ID INTEGER PRIMARY KEY,
+    CNPJ VARCHAR,
+    contato INTEGER,
+    email VARCHAR
+);
+
+CREATE TABLE Devolucao_Pagamento (
+    id INTEGER PRIMARY KEY,
+    multa BOOLEAN,
+    valor NUMERIC,
+    motivo CHARACTER,
+    status VARCHAR,
+    data DATE
+);
+
+CREATE TABLE FormaPagamento (
+    id INTEGER PRIMARY KEY,
+    tipo VARCHAR,
+    valor NUMERIC,
+    data DATE,
+    status VARCHAR
+);
+
+CREATE TABLE Promocao (
+    id INTEGER PRIMARY KEY,
+    desconto FLOAT,
+    dataInicio DATE,
+    dataFim DATE
+);
+
+CREATE TABLE Relatorio (
+    codigo INTEGER PRIMARY KEY,
+    tipo VARCHAR,
+    dataInicio DATE,
+    dataFim DATE
+);
+
+CREATE TABLE ItemPedido_contem_Devolucao_Pagamento_Produto_Promocao_Pedido (
+    fk_Devolucao_Pagamento_id INTEGER,
+    fk_Produto_ID INTEGER,
+    fk_Promocao_id INTEGER,
+    fk_Pedido_id INTEGER
+);
+
+CREATE TABLE Realiza (
+    fk_Cliente_ID INTEGER,
+    fk_Pedido_id INTEGER
+);
+
+CREATE TABLE Fornece (
+    fk_Fornecedor_ID INTEGER,
+    fk_Produto_ID INTEGER
+);
+
+CREATE TABLE possui (
+    fk_Pagamento_id INTEGER,
+    fk_Pedido_id INTEGER
+);
+
+CREATE TABLE usa (
+    fk_Pagamento_id INTEGER,
+    fk_FormaPagamento_id INTEGER
+);
+
+CREATE TABLE gerencia_Funcionario_Pagamento_Pedido (
+    fk_Funcionario_ID INTEGER,
+    fk_Pagamento_id INTEGER,
+    fk_Pedido_id INTEGER
+);
+
+CREATE TABLE Possui (
+    fk_Pedido_id INTEGER,
+    fk_Relatorio_codigo INTEGER
+);
+ 
+ALTER TABLE ItemPedido_contem_Devolucao_Pagamento_Produto_Promocao_Pedido ADD CONSTRAINT FK_ItemPedido_contem_Devolucao_Pagamento_Produto_Promocao_Pedido_1
+    FOREIGN KEY (fk_Devolucao_Pagamento_id)
+    REFERENCES Devolucao_Pagamento (id);
+ 
+ALTER TABLE ItemPedido_contem_Devolucao_Pagamento_Produto_Promocao_Pedido ADD CONSTRAINT FK_ItemPedido_contem_Devolucao_Pagamento_Produto_Promocao_Pedido_2
+    FOREIGN KEY (fk_Produto_ID)
+    REFERENCES Produto (ID);
+ 
+ALTER TABLE ItemPedido_contem_Devolucao_Pagamento_Produto_Promocao_Pedido ADD CONSTRAINT FK_ItemPedido_contem_Devolucao_Pagamento_Produto_Promocao_Pedido_3
+    FOREIGN KEY (fk_Promocao_id)
+    REFERENCES Promocao (id);
+ 
+ALTER TABLE ItemPedido_contem_Devolucao_Pagamento_Produto_Promocao_Pedido ADD CONSTRAINT FK_ItemPedido_contem_Devolucao_Pagamento_Produto_Promocao_Pedido_4
+    FOREIGN KEY (fk_Pedido_id)
+    REFERENCES Pedido (id);
+ 
+ALTER TABLE Realiza ADD CONSTRAINT FK_Realiza_1
+    FOREIGN KEY (fk_Cliente_ID)
+    REFERENCES Cliente (ID)
+    ON DELETE RESTRICT;
+ 
+ALTER TABLE Realiza ADD CONSTRAINT FK_Realiza_2
+    FOREIGN KEY (fk_Pedido_id)
+    REFERENCES Pedido (id)
+    ON DELETE RESTRICT;
+ 
+ALTER TABLE Fornece ADD CONSTRAINT FK_Fornece_1
+    FOREIGN KEY (fk_Fornecedor_ID)
+    REFERENCES Fornecedor (ID)
+    ON DELETE RESTRICT;
+ 
+ALTER TABLE Fornece ADD CONSTRAINT FK_Fornece_2
+    FOREIGN KEY (fk_Produto_ID)
+    REFERENCES Produto (ID)
+    ON DELETE RESTRICT;
+ 
+ALTER TABLE possui ADD CONSTRAINT FK_possui_1
+    FOREIGN KEY (fk_Pagamento_id)
+    REFERENCES ??? (???);
+ 
+ALTER TABLE possui ADD CONSTRAINT FK_possui_2
+    FOREIGN KEY (fk_Pedido_id)
+    REFERENCES Pedido (id)
+    ON DELETE RESTRICT;
+ 
+ALTER TABLE usa ADD CONSTRAINT FK_usa_1
+    FOREIGN KEY (fk_Pagamento_id)
+    REFERENCES ??? (???);
+ 
+ALTER TABLE usa ADD CONSTRAINT FK_usa_2
+    FOREIGN KEY (fk_FormaPagamento_id)
+    REFERENCES FormaPagamento (id)
+    ON DELETE RESTRICT;
+ 
+ALTER TABLE gerencia_Funcionario_Pagamento_Pedido ADD CONSTRAINT FK_gerencia_Funcionario_Pagamento_Pedido_1
+    FOREIGN KEY (fk_Funcionario_ID)
+    REFERENCES Funcionario (ID)
+    ON DELETE NO ACTION;
+ 
+ALTER TABLE gerencia_Funcionario_Pagamento_Pedido ADD CONSTRAINT FK_gerencia_Funcionario_Pagamento_Pedido_2
+    FOREIGN KEY (fk_Pagamento_id)
+    REFERENCES ??? (???);
+ 
+ALTER TABLE gerencia_Funcionario_Pagamento_Pedido ADD CONSTRAINT FK_gerencia_Funcionario_Pagamento_Pedido_3
+    FOREIGN KEY (fk_Pedido_id)
+    REFERENCES Pedido (id)
+    ON DELETE NO ACTION;
+ 
+ALTER TABLE Possui ADD CONSTRAINT FK_Possui_1
+    FOREIGN KEY (fk_Pedido_id)
+    REFERENCES Pedido (id)
+    ON DELETE RESTRICT;
+ 
+ALTER TABLE Possui ADD CONSTRAINT FK_Possui_2
+    FOREIGN KEY (fk_Relatorio_codigo)
+    REFERENCES Relatorio (codigo)
+    ON DELETE RESTRICT;
